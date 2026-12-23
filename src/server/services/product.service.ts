@@ -87,6 +87,20 @@ export async function listAllProductsAdmin(activeOnly = false) {
   return items.map(serializeProduct);
 }
 
+/** Products to count, optionally limited to a code prefix. Inactive products are included only while they still have stock. */
+export async function listStockTakeProducts(prefix?: string) {
+  const items = await prisma.product.findMany({
+    where: {
+      ...(prefix && { code: { startsWith: prefix, mode: "insensitive" } }),
+      OR: [{ isActive: true }, { stock: { not: 0 } }],
+    },
+    select: { code: true, name: true, unit: true, unitDetail: true, stock: true, isActive: true },
+  });
+  // Natural order: V1, V2, V10 rather than V1, V10, V2.
+  const collator = new Intl.Collator("en", { numeric: true, sensitivity: "base" });
+  return items.sort((a, b) => collator.compare(a.code, b.code));
+}
+
 export async function getProductById(id: string) {
   const p = await prisma.product.findUnique({ where: { id } });
   if (!p) throw new NotFoundError("Product not found");

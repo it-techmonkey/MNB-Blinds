@@ -78,6 +78,7 @@ Selling price is per client, not per product: `client_product_prices` holds each
 | `GET` | `/api/products` | `?all=true&activeOnly=true` for picker lists, else paginated |
 | `POST` | `/api/products` | Create (code + name are permanent) |
 | `GET` / `PUT` | `/api/products/[id]` | `PUT` only accepts `isActive` |
+| `GET` | `/api/products/stock-take?prefix=V` | Downloads a stock take sheet (PDF) for code prefix `V`, `R` or `W`, or `ALL` for every product |
 | `POST` | `/api/products/[id]/restock` | Logs a purchase batch, increments stock, updates current cost |
 | `GET` | `/api/clients` | `?all=true&activeOnly=true` for picker lists, else full list with invoice totals |
 | `POST` | `/api/clients` | Create (code is permanent) |

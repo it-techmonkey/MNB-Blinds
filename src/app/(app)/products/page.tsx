@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { PageHeader } from "@/components/PageHeader";
+import { StockTakeButtons } from "@/components/StockTakeButtons";
 import { getSession } from "@/lib/auth/get-session";
 import { listAllProductsAdmin } from "@/server/services/product.service";
 import { redirect } from "next/navigation";
@@ -73,9 +74,12 @@ export default async function ProductsPage({ searchParams }: Props) {
         title="Products"
         subtitle="Track purchasing cost and live stock for every product."
         actions={
-          <Link href="/products/new" className="btn-primary w-full shrink-0 lg:w-auto">
-            Add product
-          </Link>
+          <div className="grid grid-cols-2 gap-2 lg:flex lg:max-w-100 lg:flex-wrap lg:justify-end xl:max-w-none">
+            <StockTakeButtons />
+            <Link href="/products/new" className="btn-primary col-span-2 w-full shrink-0 lg:w-auto">
+              Add product
+            </Link>
+          </div>
         }
       />
 
